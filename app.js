@@ -1,0 +1,54 @@
+import input from "analiza-sync";
+import readlineSync from "readline-sync";
+import {
+  Show_all_movies,
+  Show_by_id,
+  CrateIdandBook,
+} from "./services/movie.service.js";
+import { readFileJson } from "./services/file.service.js";
+
+const listMenu = [
+  "Show all movies",
+  "Show by id",
+  "Create new movie",
+  "Delete movie",
+  "Update rate",
+  "Search by name",
+  "Sort by genre",
+  "Show statistics",
+  "Exit",
+];
+
+async function main() {
+  const creatbook = CrateIdandBook();
+  let EXIT = true;
+  while ((EXIT === true)) {
+    const yourChoice = readlineSync.keyInSelect(listMenu, "your-choice?") + 1;
+    switch (yourChoice) {
+      case 1:
+        console.log(await Show_all_movies());
+        break;
+      case 2:
+        const input_choice = input(" please enrer id ");
+        console.table(await Show_by_id(input_choice));
+        break;
+      case 3:
+        const input_name_movie = input(" please enrer name_of_movie ");
+        const input_genre = input(" please enrer genre ");
+        const input_Release_year = input(" please enrer Release year ");
+        const input_Rating = input(" please enrer Rating ");
+        creatbook(
+          input_name_movie,
+          input_genre,
+          input_Release_year,
+          input_Rating,
+        );
+        break;
+      case 9:
+        EXIT = false;
+        break;
+    }
+  }
+}
+
+main();

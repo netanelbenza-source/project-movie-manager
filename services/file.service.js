@@ -20,7 +20,3 @@ export function writeFileJson(data) {
 }
 
 
-const d = "errr fffff"
-
-if(d.includes("ff")) console.log("eeee")
-

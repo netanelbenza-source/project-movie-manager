@@ -1,3 +1,6 @@
+import { readFileJson } from "../services/file.service";
+
+
 export function chekType(num) {
   if (isNaN(num)) throw new Error("The input most to be intger");
 }
@@ -18,3 +21,6 @@ export function chekreting(num) {
   if (+num < 0 || +num > 10)
     throw new Error("The rating must be between 0 and 10.");
 }
+
+
+

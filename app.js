@@ -7,6 +7,7 @@ import {
   Delete_movie,
   Update_rate,
   SearchbyName,
+  Sortbygenre,
 } from "./services/movie.service.js";
 import { readFileJson } from "./services/file.service.js";
 
@@ -38,7 +39,9 @@ async function main() {
       case 3:
         let ToRun = true;
         while (ToRun) {
-          const input_name_movie = input(" please enrer name_of_movie ").toLowerCase();
+          const input_name_movie = input(
+            " please enrer name_of_movie ",
+          ).toLowerCase();
           const input_genre = input(" please enrer genre ");
           const input_Release_year = input(" please enrer Release year ");
           const input_Rating = input(" please enrer Rating ");
@@ -64,8 +67,17 @@ async function main() {
         break;
 
       case 6:
-        const input_search = input(" please enter string to search ").toLowerCase();
-        await SearchbyName(input_search);
+        const input_string = input(
+          " please enter string to search ",
+        ).toLowerCase();
+        await SearchbyName(input_string);
+        break;
+
+      case 7:
+        const input_genre = input(
+          " please enter genre to search ",
+        ).toLowerCase();
+        await Sortbygenre(input_genre);
         break;
     }
   }

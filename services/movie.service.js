@@ -93,3 +93,25 @@ export async function SearchbyName(string) {
     err.message;
   }
 }
+
+export async function Sortbygenre(genre) {
+  try {
+    const data = await readFileJson();
+    const Sortbygenre = data.filter((obj) => obj.genre === genre);
+    console.table(Sortbygenre)
+  } catch (err) {
+    err.message;
+  }
+}
+
+
+
+// export async function  ShowStatistics(genre) {
+//   try {
+//     const data = await readFileJson();
+//     const Sortbygenre = data.filter((obj) => obj.genre === genre);
+//     console.table(Sortbygenre)
+//   } catch (err) {
+//     err.message;
+//   }
+// }

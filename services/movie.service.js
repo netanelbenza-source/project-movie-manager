@@ -4,6 +4,9 @@ import {
   chekRelease_year,
   chekreting,
   chekType,
+  countOfmovie,
+  averageOFgenre,
+  get_The_highest_rating,
 } from "../utils/validator.js";
 
 export async function Show_all_movies() {
@@ -82,13 +85,12 @@ export async function Update_rate(id, ret) {
   }
 }
 
-
 export async function SearchbyName(string) {
   try {
     const data = await readFileJson();
     const sercdata = data.map((obj) => obj.name);
-    const serchObj = sercdata.filter((name) => name.includes(string))
-    console.log(serchObj)
+    const serchObj = sercdata.filter((name) => name.includes(string));
+    console.log(serchObj);
   } catch (err) {
     err.message;
   }
@@ -98,20 +100,26 @@ export async function Sortbygenre(genre) {
   try {
     const data = await readFileJson();
     const Sortbygenre = data.filter((obj) => obj.genre === genre);
-    console.table(Sortbygenre)
+    console.table(Sortbygenre);
   } catch (err) {
     err.message;
   }
 }
 
-
-
-// export async function  ShowStatistics(genre) {
-//   try {
-//     const data = await readFileJson();
-//     const Sortbygenre = data.filter((obj) => obj.genre === genre);
-//     console.table(Sortbygenre)
-//   } catch (err) {
-//     err.message;
-//   }
-// }
+export async function ShowStatistics() {
+  try {
+    const result_count = await countOfmovie();
+    const result_average = await averageOFgenre();
+    const result_highest_rating = await get_The_highest_rating();
+    const listOFstastica = [
+      {
+        count_movie: result_count,
+        average_genre: result_average,
+        highest_rating: result_highest_rating.name,
+      },
+    ];
+    console.table(listOFstastica);
+  } catch (err) {
+    console.log(err.message);
+  }
+}

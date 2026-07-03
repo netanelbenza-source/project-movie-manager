@@ -8,6 +8,7 @@ import {
   Update_rate,
   SearchbyName,
   Sortbygenre,
+  ShowStatistics,
 } from "./services/movie.service.js";
 import { readFileJson } from "./services/file.service.js";
 
@@ -20,7 +21,6 @@ const listMenu = [
   "Search by name",
   "Sort by genre",
   "Show statistics",
-  "Exit",
 ];
 
 async function main() {
@@ -78,6 +78,12 @@ async function main() {
           " please enter genre to search ",
         ).toLowerCase();
         await Sortbygenre(input_genre);
+        break;
+      case 8:
+        await ShowStatistics();
+        break;
+      case 0:
+        EXIT = false;
         break;
     }
   }

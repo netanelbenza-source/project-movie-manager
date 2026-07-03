@@ -1,1 +1,23 @@
-[{"id":2,"name":"ffff","genre":"gggg","Release_year":"2022","reting":"7"}]
+[
+  {
+    "id": 2,
+    "name": "ffff",
+    "genre": "gggg",
+    "Release_year": "2022",
+    "reting": "7"
+  },
+  {
+    "id": 2,
+    "name": "ffff",
+    "genre": "gggg",
+    "Release_year": "2022",
+    "reting": "9"
+  },
+  {
+    "id": 2,
+    "name": "ffff",
+    "genre": "gggg",
+    "Release_year": "2022",
+    "reting": "10"
+  }
+]

@@ -4,6 +4,9 @@ import {
   Show_all_movies,
   Show_by_id,
   CrateIdandBook,
+  Delete_movie,
+  Update_rate,
+  SearchbyName,
 } from "./services/movie.service.js";
 import { readFileJson } from "./services/file.service.js";
 
@@ -22,7 +25,7 @@ const listMenu = [
 async function main() {
   const creatbook = CrateIdandBook();
   let EXIT = true;
-  while ((EXIT === true)) {
+  while (EXIT === true) {
     const yourChoice = readlineSync.keyInSelect(listMenu, "your-choice?") + 1;
     switch (yourChoice) {
       case 1:
@@ -33,19 +36,36 @@ async function main() {
         console.table(await Show_by_id(input_choice));
         break;
       case 3:
-        const input_name_movie = input(" please enrer name_of_movie ");
-        const input_genre = input(" please enrer genre ");
-        const input_Release_year = input(" please enrer Release year ");
-        const input_Rating = input(" please enrer Rating ");
-        creatbook(
-          input_name_movie,
-          input_genre,
-          input_Release_year,
-          input_Rating,
-        );
+        let ToRun = true;
+        while (ToRun) {
+          const input_name_movie = input(" please enrer name_of_movie ").toLowerCase();
+          const input_genre = input(" please enrer genre ");
+          const input_Release_year = input(" please enrer Release year ");
+          const input_Rating = input(" please enrer Rating ");
+          let creatbooks = await creatbook(
+            input_name_movie,
+            input_genre,
+            input_Release_year,
+            input_Rating,
+          );
+          if (creatbooks === "0") {
+            ToRun = false;
+          }
+        }
         break;
-      case 9:
-        EXIT = false;
+      case 4:
+        const input_id = input(" please enter id of book ");
+        await Delete_movie(input_id);
+        break;
+      case 5:
+        const id = input(" please enter id of book ");
+        const input_new_ret = input(" please enter new reting for book ");
+        await Update_rate(id, input_new_ret);
+        break;
+
+      case 6:
+        const input_search = input(" please enter string to search ").toLowerCase();
+        await SearchbyName(input_search);
         break;
     }
   }

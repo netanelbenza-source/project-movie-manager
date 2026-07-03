@@ -12,11 +12,15 @@ export function readFileJson() {
 
 export function writeFileJson(data) {
   return new Promise((res, rej) => {
-    fs.writeFileFile("data/movies.json",JSON.stringify(data), "utf-8", (err) => {
-      if (err) return rej;
-      return res;
+    fs.writeFile("data/movies.json",JSON.stringify(data), "utf-8", (err) => {
+      if (err) return rej();
+      return res();
     });
   });
 }
 
+
+const d = "errr fffff"
+
+if(d.includes("ff")) console.log("eeee")
 

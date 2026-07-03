@@ -1,39 +1,95 @@
-import { readFileJson } from "./file.service.js";
-import {chekName} from "../utils/validator.js"
+import { writeFileJson, readFileJson } from "./file.service.js";
+import {
+  chekName,
+  chekRelease_year,
+  chekreting,
+  chekType,
+} from "../utils/validator.js";
 
 export async function Show_all_movies() {
-  const data = await readFileJson()
-  const list_title = data.map(obj => obj.title)
-  return list_title
+  const data = await readFileJson();
+  const list_title = data.map((obj) => obj.name);
+  return list_title;
 }
-
-
-
 
 export async function Show_by_id(id) {
-  const data = await readFileJson()
-  const filterById = data.filter(obj => obj.id == id)
-  if (filterById.length === 0){return " The id not found "}
-  return filterById
+  const data = await readFileJson();
+  const filterById = data.filter((obj) => obj.id == id);
+  if (filterById.length === 0) {
+    return " The id not found ";
+  }
+  return filterById;
+}
+
+export function CrateIdandBook() {
+  let id = 0;
+  async function CreateNewMovie(name, genre, Release_year, reting) {
+    try {
+      chekName(name);
+      chekRelease_year(Release_year);
+      chekreting(reting);
+      chekType(genre);
+    } catch (err) {
+      console.log(err.message);
+      return "1";
+    }
+    try {
+      id++;
+      const data = await readFileJson();
+      const obj = {
+        id,
+        name: name,
+        genre: genre,
+        Release_year: Release_year,
+        reting: reting,
+      };
+      data.push(obj);
+      await writeFileJson(data);
+      return "0";
+    } catch (err) {
+      console.log(err.message);
+    }
+  }
+  return CreateNewMovie;
+}
+
+export async function Delete_movie(id) {
+  try {
+    chekType(id);
+    const data = await readFileJson();
+    const deleteObj = data.filter((obj) => obj.id != +id);
+    const writeFile = await writeFileJson(deleteObj);
+  } catch (err) {
+    err.message;
+  }
+}
+
+export async function Update_rate(id, ret) {
+  try {
+    chekType(id);
+    chekType(ret);
+    const data = await readFileJson();
+    const update_rate = data.map((obj) => {
+      if (obj.id == id) {
+        obj.reting = ret;
+        return obj;
+      }
+      return obj;
+    });
+    const writeFile = await writeFileJson(update_rate);
+  } catch (err) {
+    err.message;
+  }
 }
 
 
-
-function CreateNewMovie(name,genre,Release_year,reting){
-         chekName(name)
-         
-
-    
-   
-
-
-    id ++
-    
+export async function SearchbyName(string) {
+  try {
+    const data = await readFileJson();
+    const sercdata = data.map((obj) => obj.name);
+    const serchObj = sercdata.filter((name) => name.includes(string))
+    console.log(serchObj)
+  } catch (err) {
+    err.message;
+  }
 }
-
-
-export function CrateIdandBook(){
-  let id = 0
-  return CreateNewMovie
-}
-

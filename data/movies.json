@@ -1,16 +1,1 @@
-[
-  {
-    "id": 1,
-    "title": "Inception",
-    "genre": "Sci-Fi",
-    "year": 2010,
-    "rating": 8.8
-  },
-  {
-    "id": 2,
-    "title": "Inception",
-    "genre": "Sci-Fi",
-    "year": 2010,
-    "rating": 8.8
-  }
-]
+[{"id":2,"name":"ffff","genre":"gggg","Release_year":"2022","reting":"7"}]

@@ -63,7 +63,7 @@ export async function Delete_movie(id) {
     const deleteObj = data.filter((obj) => obj.id != +id);
     const writeFile = await writeFileJson(deleteObj);
   } catch (err) {
-    err.message;
+    console.log(err.message);
   }
 }
 
@@ -81,7 +81,7 @@ export async function Update_rate(id, ret) {
     });
     const writeFile = await writeFileJson(update_rate);
   } catch (err) {
-    err.message;
+    console.log(err.message);
   }
 }
 
@@ -92,7 +92,7 @@ export async function SearchbyName(string) {
     const serchObj = sercdata.filter((name) => name.includes(string));
     console.log(serchObj);
   } catch (err) {
-    err.message;
+    console.log(err.message);
   }
 }
 
@@ -102,15 +102,16 @@ export async function Sortbygenre(genre) {
     const Sortbygenre = data.filter((obj) => obj.genre === genre);
     console.table(Sortbygenre);
   } catch (err) {
-    err.message;
+    console.log(err.message);
   }
 }
 
 export async function ShowStatistics() {
   try {
-    const result_count = await countOfmovie();
-    const result_average = await averageOFgenre();
-    const result_highest_rating = await get_The_highest_rating();
+    const data = await readFileJson()
+    const result_count =  countOfmovie(data);
+    const result_average =  averageOFgenre(data);
+    const result_highest_rating =  get_The_highest_rating(data);
     const listOFstastica = [
       {
         count_movie: result_count,

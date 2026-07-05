@@ -24,21 +24,18 @@ export function chekreting(num) {
 
 
 
-export async function countOfmovie(){
-    const get_data  = await readFileJson()
-    return get_data.length
+export function countOfmovie(data){
+    return data.length
 }
 
 
-export async function averageOFgenre(){
-    const get_data  = await readFileJson()
-    const sum_genre = get_data.map(obj => + obj.reting).reduce((acc,cur) => acc + cur , 0)
-    return sum_genre / get_data.length
+export  function averageOFgenre(data){
+    const sum_genre = data.map(obj => + obj.reting).reduce((acc,cur) => acc + cur , 0)
+    return sum_genre / data.length
 }
 
-export async function get_The_highest_rating (){
-    const get_data  = await readFileJson()
-    const sum_genre = get_data.sort((a,b)=> b.reting - a.reting)
+export  function get_The_highest_rating (data){
+    const sum_genre = data.sort((a,b)=> b.reting - a.reting)
     return sum_genre[0]
 }
 
